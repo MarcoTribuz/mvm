@@ -12,6 +12,7 @@ permissions:
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
         runner: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.runner }}
@@ -25,8 +26,9 @@ jobs:
       - run: go test -race ./...
 
   # Installs real Meteor releases and builds a fresh app with each, in parallel.
+  # Does not wait for `test`, so a shortage of macOS runners cannot hold up Linux;
+  # `release` still needs every job of both.
   integration:
-    needs: test
     strategy:
       fail-fast: false
       matrix:
