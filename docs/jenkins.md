@@ -41,7 +41,8 @@ pipeline {
 
 `mvm exec` also puts the node/npm bundled with that Meteor release on `PATH`,
 so plain `npm ci` works too and always matches the release (Node 14 for 2.x,
-Node 20/22 for 3.x) regardless of what is installed on the agent.
+Node 20 or newer for 3.x, e.g. Node 26 for 3.6.4) regardless of what is
+installed on the agent.
 
 ### Transparent `meteor` command
 
