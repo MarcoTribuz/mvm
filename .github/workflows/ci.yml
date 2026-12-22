@@ -32,11 +32,11 @@ jobs:
       matrix:
         include:
           - runner: ubuntu-latest
-            versions: "2.16 3.3"
+            versions: "2.16 3.3 3.6.4"
           - runner: ubuntu-24.04-arm
-            versions: "3.0.4 3.3"
+            versions: "3.0.4 3.3 3.6.4"
           - runner: macos-latest
-            versions: "2.16 3.3"
+            versions: "2.16 3.3 3.6.4"
     runs-on: ${{ matrix.runner }}
     env:
       MVM_HOME: ${{ github.workspace }}/.mvm
