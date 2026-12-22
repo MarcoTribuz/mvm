@@ -5,6 +5,9 @@ on:
     branches: [main]
     tags: ["v*"]
   pull_request:
+  # Weekly, to notice when Meteor changes its download URLs or tarball layout.
+  schedule:
+    - cron: "17 5 * * 1"
 
 permissions:
   contents: read
